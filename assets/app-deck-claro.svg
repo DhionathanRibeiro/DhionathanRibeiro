@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="236" viewBox="0 0 440 236">
+<style>text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif} .seta{animation:s 2.4s ease-in-out infinite} @keyframes s{50%{transform:translateX(4px)}} @media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+<defs><clipPath id="i"><rect x="28" y="28" width="60" height="60" rx="15"/></clipPath>
+<linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0b0d" stop-opacity=".0"/><stop offset=".5" stop-color="#0b0b0d" stop-opacity="0"/></linearGradient></defs>
+<rect x=".5" y=".5" width="439" height="235" rx="24" fill="#ffffff" stroke="#e4e4e0"/>
+<rect x=".5" y=".5" width="439" height="235" rx="24" fill="url(#br)"/>
+<image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8IS0tIMOtY29uZSBkbyBERUNLIChtZXNtbyBkZXNlbmhvIGRvIMOtY29uZSBkbyBhcHAgQW5kcm9pZDogNCBib3TDtWVzKSAtLT4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyNzI3MmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxYjFiMWUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExOCIgZmlsbD0idXJsKCNnKSIvPgogIDxnIGZpbGw9IiNmNGY0ZjUiPgogICAgPHJlY3QgeD0iMTUwIiB5PSIxNTAiIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjE4Ii8+PHJlY3QgeD0iMjY2IiB5PSIxNTAiIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjE4Ii8+CiAgICA8cmVjdCB4PSIxNTAiIHk9IjI2NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMTgiLz48cmVjdCB4PSIyNjYiIHk9IjI2NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMTgiLz4KICA8L2c+Cjwvc3ZnPgo=" x="28" y="28" width="60" height="60" clip-path="url(#i)"/>
+<text x="104" y="54" font-size="22" font-weight="700" letter-spacing="-.6" fill="#0b0b0d">DECK</text>
+<text x="104" y="78" font-size="14" fill="#55555c">O celular vira um Stream Deck</text>
+<text x="28" y="130" font-size="14" fill="#55555c">Botões no celular que abrem programas, sites e atalhos no PC.</text>
+<rect x="28" y="164" width="144" height="26" rx="13" fill="#ececea"/><text x="100.0" y="181.5" text-anchor="middle" font-size="12" font-weight="500" fill="#55555c">Android + Windows</text><rect x="178" y="164" width="65" height="26" rx="13" fill="#ececea"/><text x="210.5" y="181.5" text-anchor="middle" font-size="12" font-weight="500" fill="#55555c">Kotlin</text><rect x="249" y="164" width="65" height="26" rx="13" fill="#ececea"/><text x="281.5" y="181.5" text-anchor="middle" font-size="12" font-weight="500" fill="#55555c">v1.2.1</text>
+<g class="seta"><circle cx="396" cy="177" r="17" fill="#0b0b0d"/><path d="M390 177h12M397 172l5 5-5 5" fill="none" stroke="#f6f6f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="370" y="40" text-anchor="end" font-size="11" font-weight="600" letter-spacing="1.6" fill="#8a8a92">GRÁTIS</text>
+<circle cx="384" cy="36" r="3.5" fill="#0b0b0d"/>
+</svg>
