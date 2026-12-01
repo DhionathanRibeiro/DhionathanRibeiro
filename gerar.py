@@ -33,7 +33,7 @@ MOV = "@media (prefers-reduced-motion: reduce){*{animation:none!important}}"
 # ------------------------------------------------------------------ banner
 def banner(t, k):
     logo = png64(os.path.join(SITE, t["logo"]), 220)
-    palavras = ["Eu", "filmo,", "fotografo", "e", "construo"]
+    linha1, linha2, destaque = ["Ensinando", "pessoas"], ["a", "criarem"], "melhor."
     W, H = 1200, 440
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs>
@@ -65,10 +65,10 @@ def banner(t, k):
   <text x="172" y="134" font-size="17" fill="{t["ink2"]}">Dhionathan Ribeiro · DH</text>
 
   <text y="268" font-size="76" font-weight="700" letter-spacing="-3.2" fill="{t["ink"]}">
-    <tspan x="76">{"".join(f'<tspan class="w" style="animation-delay:{.25+i*.12:.2f}s">{p} </tspan>' for i,p in enumerate(palavras[:3]))}</tspan>
+    <tspan x="76">{"".join(f'<tspan class="w" style="animation-delay:{.25+i*.12:.2f}s">{p} </tspan>' for i,p in enumerate(linha1))}</tspan>
   </text>
   <text y="350" font-size="76" font-weight="700" letter-spacing="-3.2" fill="{t["ink"]}">
-    <tspan x="76">{"".join(f'<tspan class="w" style="animation-delay:{.61+i*.12:.2f}s">{p} </tspan>' for i,p in enumerate(palavras[3:]))}<tspan class="w" style="animation-delay:.85s" fill="url(#g)">coisas</tspan></tspan>
+    <tspan x="76">{"".join(f'<tspan class="w" style="animation-delay:{.49+i*.12:.2f}s">{p} </tspan>' for i,p in enumerate(linha2))}<tspan class="w" style="animation-delay:.73s" fill="url(#g)">{destaque}</tspan></tspan>
   </text>
 
   <text x="{W-80}" y="{H-58}" text-anchor="end" font-size="15" fill="{t["ink3"]}" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace">$ dh --abrir projetos<tspan class="cur" fill="{t["ink"]}">▍</tspan></text>
@@ -101,29 +101,38 @@ APPS = [
     ("navegador", "DH Navegador", "Limpo, rápido e sem anúncios", "Aba anônima com senha e bloqueador de anúncios.", ["Windows", "JavaScript", "v0.2.1"], "navegador.png"),
 ]
 def cartao(app, t, k):
+    """Cartão em grade de 24 px: cabeçalho (ícone, nome, selo), linha, descrição e rodapé (etiquetas + seta).
+    MX/MY são margens transparentes: dão o mesmo respiro entre os cartões na horizontal e na vertical."""
     id_, nome, sub, desc, chips, ico = app
     cam = os.path.join(SITE, "estante", "icons", ico)
     img = svg64(cam) if ico.endswith(".svg") else png64(cam, 160)
-    W, H = 440, 236
-    x = 28; cx = []
+    MX, MY, w, h, P = 9, 7, 440, 212, 24
+    W, H = w + 2 * MX, h + 2 * MY
+    X, Y = MX, MY                       # canto do cartão
+    base = Y + h - P - 13               # centro da linha de baixo
+    x = X + P; cx = []
     for c in chips:
-        w = 22 + int(len(c) * 7.2)
-        cx.append(f'<rect x="{x}" y="164" width="{w}" height="26" rx="13" fill="{t["chip"]}"/><text x="{x + w/2}" y="181.5" text-anchor="middle" font-size="12" font-weight="500" fill="{t["ink2"]}">{esc(c)}</text>')
-        x += w + 6
+        cw = 22 + int(len(c) * 7.2)
+        cx.append(f'<rect x="{x}" y="{base-13}" width="{cw}" height="26" rx="13" fill="{t["chip"]}"/><text x="{x + cw/2}" y="{base+4.5}" text-anchor="middle" font-size="12" font-weight="500" fill="{t["ink2"]}">{esc(c)}</text>')
+        x += cw + 6
+    sw = 70                             # selo "GRÁTIS"
+    sx = X + w - P - sw
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-<style>text{{font-family:{FONTE}}} .seta{{animation:s 2.4s ease-in-out infinite}} @keyframes s{{50%{{transform:translateX(4px)}}}} {MOV}</style>
-<defs><clipPath id="i"><rect x="28" y="28" width="60" height="60" rx="15"/></clipPath>
-<linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["ink"]}" stop-opacity="{'.07' if k=='escuro' else '.0'}"/><stop offset=".5" stop-color="{t["ink"]}" stop-opacity="0"/></linearGradient></defs>
-<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="24" fill="{t["bg2"]}" stroke="{t["line"]}"/>
-<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="24" fill="url(#br)"/>
-<image href="{img}" x="28" y="28" width="60" height="60" clip-path="url(#i)"/>
-<text x="104" y="54" font-size="22" font-weight="700" letter-spacing="-.6" fill="{t["ink"]}">{esc(nome)}</text>
-<text x="104" y="78" font-size="14" fill="{t["ink2"]}">{esc(sub)}</text>
-<text x="28" y="130" font-size="14" fill="{t["ink2"]}">{esc(desc)}</text>
+<style>text{{font-family:{FONTE}}} .seta{{animation:s 2.4s ease-in-out infinite}} @keyframes s{{50%{{transform:translateX(3px)}}}} {MOV}</style>
+<defs><clipPath id="i"><rect x="{X+P}" y="{Y+P}" width="56" height="56" rx="14"/></clipPath>
+<linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["ink"]}" stop-opacity="{'.07' if k=='escuro' else '0'}"/><stop offset=".5" stop-color="{t["ink"]}" stop-opacity="0"/></linearGradient></defs>
+<rect x="{X+.5}" y="{Y+.5}" width="{w-1}" height="{h-1}" rx="22" fill="{t["bg2"]}" stroke="{t["line"]}"/>
+<rect x="{X+.5}" y="{Y+.5}" width="{w-1}" height="{h-1}" rx="22" fill="url(#br)"/>
+<image href="{img}" x="{X+P}" y="{Y+P}" width="56" height="56" clip-path="url(#i)"/>
+<text x="{X+P+72}" y="{Y+P+24}" font-size="21" font-weight="700" letter-spacing="-.5" fill="{t["ink"]}">{esc(nome)}</text>
+<text x="{X+P+72}" y="{Y+P+46}" font-size="13.5" fill="{t["ink2"]}">{esc(sub)}</text>
+<rect x="{sx}" y="{Y+P+4}" width="{sw}" height="22" rx="11" fill="none" stroke="{t["line"]}"/>
+<circle cx="{sx+13}" cy="{Y+P+15}" r="3" fill="{t["ink"]}"/>
+<text x="{sx+22}" y="{Y+P+19}" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="{t["ink2"]}">GRÁTIS</text>
+<rect x="{X+P}" y="{Y+P+76}" width="{w-2*P}" height="1" fill="{t["line"]}"/>
+<text x="{X+P}" y="{Y+P+108}" font-size="13.5" fill="{t["ink2"]}">{esc(desc)}</text>
 {"".join(cx)}
-<g class="seta"><circle cx="{W-44}" cy="{H-59}" r="17" fill="{t["ink"]}"/><path d="M{W-50} {H-59}h12M{W-43} {H-64}l5 5-5 5" fill="none" stroke="{t["bg"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="{W-70}" y="40" text-anchor="end" font-size="11" font-weight="600" letter-spacing="1.6" fill="{t["ink3"]}">GRÁTIS</text>
-<circle cx="{W-56}" cy="36" r="3.5" fill="{t["ink"]}"/>
+<g class="seta"><circle cx="{X+w-P-16}" cy="{base}" r="16" fill="{t["ink"]}"/><path d="M{X+w-P-22} {base}h12M{X+w-P-15} {base-5}l5 5-5 5" fill="none" stroke="{t["bg"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>'''
 
 # ------------------------------------------------------------------ ferramentas
@@ -141,7 +150,7 @@ def ferramentas(t):
 # ------------------------------------------------------------------ rodapé
 def rodape(t):
     logo = png64(os.path.join(SITE, t["logo"]), 120)
-    W, H = 900, 150
+    W, H = 900, 110
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <style>text{{font-family:{FONTE}}} .l{{animation:l 3s ease-in-out infinite}} @keyframes l{{0%{{transform:translateX(-160px)}}100%{{transform:translateX(900px)}}}} {MOV}</style>
 <defs><linearGradient id="r"><stop offset="0" stop-color="{t["ink"]}" stop-opacity="0"/><stop offset=".5" stop-color="{t["ink"]}"/><stop offset="1" stop-color="{t["ink"]}" stop-opacity="0"/></linearGradient>
@@ -149,7 +158,6 @@ def rodape(t):
 <rect y="20" width="{W}" height="1" fill="{t["line"]}"/>
 <g clip-path="url(#c)"><rect class="l" y="20" width="160" height="1" fill="url(#r)"/></g>
 <image href="{logo}" x="{W/2-21}" y="52" width="42" height="40" opacity=".55"/>
-<text x="{W/2}" y="124" text-anchor="middle" font-size="13" fill="{t["ink3"]}">Feito à mão, com luz e sombra.</text>
 </svg>'''
 
 for k, t in TEMAS.items():
