@@ -5,7 +5,9 @@ from PIL import Image
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(AQUI, "..", "site-dh")
-OUT = os.path.join(AQUI, "assets")
+# a cada mudança nas artes, aumente a VERSAO: o nome da pasta muda e o GitHub não mostra a versão antiga guardada em cache
+VERSAO = 3
+OUT = os.path.join(AQUI, "assets", f"v{VERSAO}")
 os.makedirs(OUT, exist_ok=True)
 
 FONTE = "-apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif"
@@ -169,3 +171,8 @@ for k, t in TEMAS.items():
     salvar("ferramentas", k, ferramentas(t))
     salvar("rodape", k, rodape(t))
 print(len(os.listdir(OUT)), "artes em", OUT)
+# aponta o README para a pasta nova
+rd = os.path.join(AQUI, "README.md")
+import re
+txt = re.sub(r'assets/(v\d+/)?', f"assets/v{VERSAO}/", open(rd, encoding="utf-8").read())
+open(rd, "w", encoding="utf-8").write(txt)
